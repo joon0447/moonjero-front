@@ -1,0 +1,25 @@
+.border-dashed{
+    border: 2px dashed #000;
+    border-radius: 10px;
+    border-color: #2F9BF3;
+}
+
+.border-dashed:hover {
+    background-color: #eef3f8;
+}
+
+.pdf-icon{
+    width: clamp(64px, 4vw, 64px);
+    height: clamp(64px, 4vw, 64px);
+}
+
+.number-box{
+    width: clamp(64px, 4vw, 64px);
+    height: clamp(64px, 4vw, 64px);
+    border-radius: 50%;
+    background-color: #2F9BF3;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

@@ -1,1 +1,11 @@
-  <header className="position-sticky top-0 z-3 w-100 border-bottom bg-light bg-opacity-95"> 
+import React from "react"
+import Header from "./Layout/Header"
+const Layout = () => {
+    return (
+        <div>
+            <Header />
+        </div>
+    );
+}
+
+export default Layout;
