@@ -1,18 +1,86 @@
-import { Row, Col, Form, Image, Card, Container } from "react-bootstrap";
+import { Row, Col, Form, Image, Card, Container, Button } from "react-bootstrap";
 import './HomePage.css';
 import pdfIcon from '../../assets/icons/pdf-icon.png';
+import { useState, useCallback } from 'react';
 
 const HomePage = () => {
+    const [isDragging, setIsDragging] = useState(false);
+    const [selectedFile, setSelectedFile] = useState(null);
+
+    const handleDragOver = useCallback((e) => {
+        e.preventDefault();
+        setIsDragging(true);
+    }, []);
+
+    const handleDragLeave = useCallback((e) => {
+        e.preventDefault();
+        setIsDragging(false);
+    }, []);
+
+    const handleDrop = useCallback((e) => {
+        e.preventDefault();
+        setIsDragging(false);
+        
+        const file = e.dataTransfer.files[0];
+        if (file && file.type === 'application/pdf') {
+            setSelectedFile(file);
+            // TODO: 파일 업로드 처리 로직 추가
+            console.log('Uploaded file:', file.name);
+        } else {
+            alert('PDF 파일만 업로드 가능합니다.');
+        }
+    }, []);
+
+    const handleFileSelect = useCallback((e) => {
+        const file = e.target.files[0];
+        if (file && file.type === 'application/pdf') {
+            setSelectedFile(file);
+            // TODO: 파일 업로드 처리 로직 추가
+            console.log('Selected file:', file.name);
+        } else {
+            alert('PDF 파일만 업로드 가능합니다.');
+        }
+    }, []);
+
     return (
         <div className="d-flex flex-column align-items-center justify-content-center mt-5">
             <div className="text-center mb-3">
-                <h1 className="display-5 fw-bold C-blue">문제로</h1>
-                <p className="C-80">PDF 분석으로 시험 문제를 쉽게 만들어보세요.</p>
+                <h1 className="display-5 fw-bold">PDF를 업로드하면 문제를 만들어 드립니다</h1>
+                <p className="C-80"><span className="C-blue fontW-600">문제로</span>는 AI 기반 학습 도우미입니다. 학습 자료 PDF 파일을 업로드하면 문제를 만들어 드립니다.</p>
             </div>
-            <div className="border-dashed p-5 d-flex flex-column align-items-center justify-content-center mb-3"> 
+            <div 
+                className={`border-dashed p-5 d-flex flex-column align-items-center justify-content-center mb-3 ${isDragging ? 'dragging' : ''}`}
+                onDragOver={handleDragOver}
+                onDragLeave={handleDragLeave}
+                onDrop={handleDrop}
+                onClick={() => document.getElementById('fileInput').click()}
+                style={{ cursor: 'pointer' }}
+            > 
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".pdf"
+                    onChange={handleFileSelect}
+                    style={{ display: 'none' }}
+                />
                 <Image src={pdfIcon} alt="PDF 아이콘" className="mb-3 pdf-icon"/>
-                <p className="text-dark fontS-16 fontW-500">PDF 파일을 드래그하거나 클릭하여 업로드하세요.</p>
+                <p className="text-dark fontS-16 fontW-500">
+                    {selectedFile ? selectedFile.name : 'PDF 파일을 드래그하거나 클릭하여 업로드하세요.'}
+                </p>
                 <span className="C-80 fontS-12">지원 파일 형식 : PDF</span>
+                {selectedFile && (
+                <Button 
+                    variant="primary" 
+                    className="mt-3 fontS-14 fontW-500"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        // TODO: 문제 생성 로직 추가
+                        console.log('문제 생성 시작');
+                    }}
+                >
+                    문제 생성하기
+                </Button>
+                )}
             </div>
             <span className="fontS-18 fontW-600">사용 방법</span>
             <Row className="mt-5">
@@ -38,11 +106,6 @@ const HomePage = () => {
                     </div>
                 </Col>
             </Row>
-            <div className="mt-5 d-flex flex-column align-items-center justify-content-center">
-                <h3>'문제로' 로 학습 효율을 높이세요.</h3>
-                <p>PDF 문서에서 시험문제를 자동으로 생성하여 학습 효율을 높이고 시간을 절약해보세요.</p>
-            </div>
-
         </div>
     );
 }

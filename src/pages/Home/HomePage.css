@@ -1,11 +1,18 @@
 .border-dashed{
-    border: 2px dashed #000;
-    border-radius: 10px;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    transition: all 0.3s ease;
     border-color: #2F9BF3;
 }
 
 .border-dashed:hover {
-    background-color: #eef3f8;
+    border-color: #0d6efd;
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+.border-dashed.dragging {
+    border-color: #0d6efd;
+    background-color: rgba(13, 110, 253, 0.1);
 }
 
 .pdf-icon{
