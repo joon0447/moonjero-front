@@ -2,10 +2,12 @@ import { Row, Col, Form, Image, Card, Container, Button } from "react-bootstrap"
 import './HomePage.css';
 import pdfIcon from '../../assets/icons/pdf-icon.png';
 import { useState, useCallback } from 'react';
+import { generateMultiple } from '../../function/generate/multiple';
 
 const HomePage = () => {
     const [isDragging, setIsDragging] = useState(false);
     const [selectedFile, setSelectedFile] = useState(null);
+    const [isLoading, setIsLoading] = useState(false);
 
     const handleDragOver = useCallback((e) => {
         e.preventDefault();
@@ -24,7 +26,6 @@ const HomePage = () => {
         const file = e.dataTransfer.files[0];
         if (file && file.type === 'application/pdf') {
             setSelectedFile(file);
-            // TODO: 파일 업로드 처리 로직 추가
             console.log('Uploaded file:', file.name);
         } else {
             alert('PDF 파일만 업로드 가능합니다.');
@@ -35,12 +36,28 @@ const HomePage = () => {
         const file = e.target.files[0];
         if (file && file.type === 'application/pdf') {
             setSelectedFile(file);
-            // TODO: 파일 업로드 처리 로직 추가
             console.log('Selected file:', file.name);
         } else {
             alert('PDF 파일만 업로드 가능합니다.');
         }
     }, []);
+
+    const handleGenerateQuestions = useCallback(async (e) => {
+        e.stopPropagation();
+        if (!selectedFile) return;
+
+        try {
+            setIsLoading(true);
+            const result = await generateMultiple(selectedFile);
+            console.log('문제 생성 결과:', result);
+            // TODO: 결과 처리 로직 추가
+        } catch (error) {
+            console.error('문제 생성 중 오류 발생:', error);
+            alert('문제 생성 중 오류가 발생했습니다.');
+        } finally {
+            setIsLoading(false);
+        }
+    }, [selectedFile]);
 
     return (
         <div className="d-flex flex-column align-items-center justify-content-center mt-5">
@@ -72,13 +89,10 @@ const HomePage = () => {
                 <Button 
                     variant="primary" 
                     className="mt-3 fontS-14 fontW-500"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        // TODO: 문제 생성 로직 추가
-                        console.log('문제 생성 시작');
-                    }}
+                    onClick={handleGenerateQuestions}
+                    disabled={isLoading}
                 >
-                    문제 생성하기
+                    {isLoading ? '문제 생성 중...' : '문제 생성하기'}
                 </Button>
                 )}
             </div>
