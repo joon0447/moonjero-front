@@ -1,0 +1,167 @@
+import React, { useState } from 'react';
+import { Card, ProgressBar, Button } from 'react-bootstrap';
+
+interface QuizOption {
+[key: string]: string;
+}
+
+interface QuizItem {
+answer: string;
+explanation: string;
+number: number;
+options: QuizOption;
+question: string;
+}
+
+interface QuizData {
+data: QuizItem[];
+}
+
+interface MultpleQuizProps {
+quizData: QuizData;
+}
+
+const optionLabels = ['A', 'B', 'C', 'D'];
+
+const MultpleQuiz: React.FC<MultpleQuizProps> = ({ quizData }) => {
+const [currentIdx, setCurrentIdx] = useState(0);
+const [selected, setSelected] = useState<string | null>(null);
+const [showResult, setShowResult] = useState(false);
+
+if (!quizData || !quizData.data || quizData.data.length === 0) {
+    return <div>문제가 없습니다.</div>;
+}
+
+const currentQuiz = quizData.data[currentIdx];
+const total = quizData.data.length;
+const progress = Math.round(((currentIdx + 1) / total) * 100);
+
+const handleSelect = (key: string) => {
+    if (!showResult) setSelected(key);
+};
+
+const handleConfirm = () => {
+    if (selected) setShowResult(true);
+};
+
+const handleNext = () => {
+    setSelected(null);
+    setShowResult(false);
+    setCurrentIdx((prev) => prev + 1);
+};
+
+const handlePrev = () => {
+    setSelected(null);
+    setShowResult(false);
+    setCurrentIdx((prev) => prev - 1);
+};
+
+return (
+    <Card className="p-4 mb-4" style={{ border: 'none', borderRadius: '16px', boxShadow: '0 2px 8px #eee' }}>
+    <div className="d-flex justify-content-between align-items-center mb-2">
+        <div className="d-flex align-items-center gap-2">
+            <span className="fontS-14 fontW-500">문제 {currentIdx + 1}/{total}</span>
+            {currentIdx > 0 && (
+                <Button
+                    variant="outline-primary"
+                    size="sm"
+                    onClick={handlePrev}
+                    style={{
+                        padding: '4px 8px',
+                        fontSize: '12px',
+                        borderWidth: '1px',
+                        borderRadius: '6px'
+                    }}
+                >
+                    이전 문제
+                </Button>
+            )}
+        </div>
+        <span className="fontS-12 C-80">진행률: {progress}%</span>
+    </div>
+    <ProgressBar now={progress} style={{ height: '6px', marginBottom: '18px', borderRadius: '8px' }} />
+    <div className="mb-3 fontW-600" style={{ fontSize: '1.1rem' }}>
+        {currentQuiz.question}
+    </div>
+    <div className="d-flex flex-column gap-2 mb-4">
+        {optionLabels.map((label) => {
+        const value = currentQuiz.options[label];
+        const isSelected = selected === label;
+        const isAnswer = showResult && currentQuiz.answer === label;
+        const isWrong = showResult && isSelected && !isAnswer;
+        return (
+            <div
+            key={label}
+            className={`d-flex align-items-center px-3 py-2 rounded border
+                ${isSelected ? 'border-primary' : 'border-1'}
+                ${isAnswer ? 'bg-success bg-opacity-10 border-success' : ''}
+                ${isWrong ? 'bg-danger bg-opacity-10 border-danger' : ''}
+                `}
+            style={{
+                cursor: showResult ? 'default' : 'pointer',
+                minHeight: '44px',
+                borderWidth: isSelected ? 2 : 1,
+                transition: 'all 0.15s',
+                fontWeight: isSelected ? 600 : 400,
+                color: isAnswer ? '#198754' : isWrong ? '#dc3545' : '#222'
+            }}
+            onClick={() => handleSelect(label)}
+            >
+            <span style={{ minWidth: 28, fontWeight: 500 }}>{label}.</span>
+            <span>{value}</span>
+            </div>
+        );
+        })}
+    </div>
+    {showResult && (
+        <div className="mb-3">
+        {selected === currentQuiz.answer ? (
+            <div className="text-success fontW-600 mb-1">정답입니다!</div>
+        ) : (
+            <div className="text-danger fontW-600 mb-1">오답입니다.</div>
+        )}
+        <div className="fontS-14 C-80">정답: <b>{currentQuiz.answer}. {currentQuiz.options[currentQuiz.answer]}</b></div>
+        <div className="fontS-13 mt-2">{currentQuiz.explanation}</div>
+        </div>
+    )}
+    <div className="d-flex justify-content-center">
+        {!showResult ? (
+        <Button
+            className="px-5"
+            style={{
+            backgroundColor: '#0d6efd',
+            border: 'none',
+            borderRadius: '8px',
+            padding: '10px 24px',
+            fontWeight: 500,
+            opacity: selected ? 1 : 0.5,
+            cursor: selected ? 'pointer' : 'not-allowed'
+            }}
+            onClick={handleConfirm}
+            disabled={!selected}
+        >
+            확인하기
+        </Button>
+        ) : (
+        <Button
+            className="px-5"
+            style={{
+            backgroundColor: '#0d6efd',
+            border: 'none',
+            borderRadius: '8px',
+            padding: '10px 24px',
+            fontWeight: 500
+            }}
+            onClick={handleNext}
+            disabled={currentIdx === total - 1}
+        >
+            {currentIdx === total - 1 ? '완료' : '다음 문제'}
+        </Button>
+        )}
+    </div>
+    </Card>
+);
+};
+
+export default MultpleQuiz;
+

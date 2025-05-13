@@ -2,7 +2,7 @@ import { Row, Col, Form, Image, Card, Container, Button } from "react-bootstrap"
 import './HomePage.css';
 import pdfIcon from '../../assets/icons/pdf-icon.png';
 import { useState, useCallback } from 'react';
-import { generateMultiple } from '../../function/generate/multiple';
+import { parseText } from '../../function/parse/parseText';
 import Spinner from "../../assets/spinner.gif";
 import { useNavigate } from 'react-router-dom';
 
@@ -35,6 +35,7 @@ const HomePage = () => {
         }
     }, []);
 
+    // 파일 업로드  
     const handleFileSelect = useCallback((e) => {
         const file = e.target.files[0];
         if (file && file.type === 'application/pdf') {
@@ -45,16 +46,16 @@ const HomePage = () => {
         }
     }, []);
 
+    // 문제 생성하기 버튼 클릭 시 
     const handleGenerateQuestions = useCallback(async (e) => {
         e.stopPropagation();
         if (!selectedFile) return;
 
         try {
             setIsLoading(true);
-            const result = await generateMultiple(selectedFile);
+            const result = await parseText(selectedFile);
             console.log('문제 생성 결과:', result);
-            console.log(result.id);
-            navigate(`/quiz/${result.id}`);
+            navigate(`/quiz`, { state: { fileData: result.data } });
         } catch (error) {
             console.error('문제 생성 중 오류 발생:', error);
             alert('문제 생성 중 오류가 발생했습니다.');

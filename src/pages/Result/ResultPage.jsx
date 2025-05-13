@@ -1,15 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { Container, Row, Col, Card, Image, Form } from 'react-bootstrap';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import './ResultPage.css';
 import pdfIcon from '../../assets/icons/pdf-icon.png';
+import Spinner from "../../assets/spinner.gif";
 import { url } from '../../function/url';
-
+import { generateMultiple } from '../../function/generate/multiple';
+import { generateDescriptive } from '../../function/generate/descriptive';
+import { generateShort } from '../../function/generate/short';
+import { generateOx } from '../../function/generate/ox';
 const ResultPage = () => {
-    const { id } = useParams();
     const navigate = useNavigate();
-    const [quizData, setQuizData] = useState(null);
+    const location = useLocation();
+    const [fileData, setFileData] = useState(location.state?.fileData || null);
     const [selectedType, setSelectedType] = useState('객관식');
+    const [isLoading, setIsLoading] = useState(false);
 
     const questionTypes = [
         { id: 'type-objective', value: '객관식', label: '객관식' },
@@ -19,74 +24,122 @@ const ResultPage = () => {
     ];
 
     useEffect(() => {
-        const fetchQuizData = async () => {
-            try {
-                const response = await fetch(`${url}/api/check/${id}`);
-                if (!response.ok) {
-                    navigate('/', { replace: true });
-                    console.log('id가 DB에 없습니다.');
-                    return;
-                }
-                const data = await response.json();
-                console.log(data);
-                setQuizData(data.data);
-            } catch (error) {
-                console.error('데이터 로딩 중 오류 발생:', error);
-                navigate('/', { replace: true });
-            }
-        };
+        // 텍스트 파싱 데이터
+        // location.state.fileData
+        if (!location.state?.fileData) {
+            navigate('/', { replace: true });
+        }else{
+            setFileData(location.state.fileData);
+        }
 
-        fetchQuizData();
-    }, [id, navigate]);
+    }, [location.state, navigate]);
 
     const handleTypeChange = (e) => {
         setSelectedType(e.target.value);
         console.log(e.target.value);
     };
+    
+    const generateQuiz = async () => {
+        try {
+            setIsLoading(true);
+            let result;
+            switch (selectedType) {
+                case '객관식':
+                    result = await generateMultiple(fileData.text, fileData);
+                    navigate('/quiz/multiple', { state: { quizData: result } });
+                    break;
+                case '서술형':
+                    result = await generateDescriptive(fileData.text, fileData);
+                    navigate('/quiz/descriptive', { state: { quizData: result } });
+                    break;
+                case 'OX':
+                    result = await generateOx(fileData.text, fileData);
+                    navigate('/quiz/ox', { state: { quizData: result } });
+                    break;
+                case '단답형':
+                    result = await generateShort(fileData.text, fileData);
+                    navigate('/quiz/short', { state: { quizData: result } });
+                    break;
+                default:
+                    throw new Error('지원하지 않는 문제 유형입니다.');
+            }
+
+            console.log('생성된 문제:', result);
+            
+        } catch (error) {
+            console.error('문제 생성 중 오류가 발생했습니다:', error);
+            alert('문제 생성 중 오류가 발생했습니다.');
+        } finally {
+            setIsLoading(false);
+        }
+    };
 
     return (
-        <Container className="mt-5">
-            <h2 className="text-center mb-2 fontW-600">PDF 분석이 완료되었습니다</h2>
-            <p className="text-center mb-4 fontW-400 C-80">AI가 분석한 내용을 바탕으로 문제가 생성되었습니다.</p>
-            <div className="info-card p-4 mb-5">
-                <div className="d-flex align-items-center">
-                    <Image src={pdfIcon} alt="PDF 아이콘" className="mb-3 pdf-icon me-3"/>
-                    <div className="d-flex flex-column">
-                        <h5 className="fontW-600 mb-2">{quizData?.sourceFile}</h5>
-                        <span className="fontS-12 C-80">파일 크기 : {(quizData?.fileSize / 1024 / 1024).toFixed(2)} MB</span>
-                        <span className="fontS-12 C-80">페이지 수 : {quizData?.pageCount} 페이지</span>
+        <>
+            {isLoading && (
+                <div 
+                    style={{
+                        position: 'fixed',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%',
+                        backgroundColor: 'rgba(0, 0, 0, 0.3)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        zIndex: 1000,
+                        cursor: 'not-allowed'
+                    }}
+                >
+                    <img src={Spinner} alt="로딩 중..." style={{ width: '100px', height: '100px' }} />
+                    <span className="fontS-18 fontW-600 C-white">문제 생성 중...</span>
+                </div>
+            )}
+            <Container className="mt-5">
+                <h2 className="text-center mb-2 fontW-600">PDF 분석이 완료되었습니다</h2>
+                <p className="text-center mb-4 fontW-400 C-80">아래 절차를 진행해주세요.</p>
+                <div className="info-card p-4 mb-5">
+                    <div className="d-flex align-items-center">
+                        <Image src={pdfIcon} alt="PDF 아이콘" className="mb-3 pdf-icon me-3"/>
+                        <div className="d-flex flex-column">
+                            <h5 className="fontW-600 mb-2">{fileData.fileName}</h5>
+                            <span className="fontS-12 C-80">파일 크기 : {(fileData.fileSize / 1024 / 1024).toFixed(2)} MB</span>
+                            <span className="fontS-12 C-80">페이지 수 : {fileData.pageCount} 페이지</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div className="problem-card d-flex flex-column justify-content-start p-4">
-                <div className="d-flex flex-column align-items-start w-100">
-                    <span className="fontW-600 mb-2 fontS-16">문제 유형 선택</span>
-                    <p className="fontS-12 C-80 mb-2 C-80">생성하려는 문제 유형을 선택해주세요</p>
-                    <Form className='w-100 mt-4'>
-                        <div className="d-flex flex-column gap-2">
-                            {questionTypes.map((type) => (
-                                <Form.Check
-                                    key={type.id}
-                                    type="radio"
-                                    id={type.id}
-                                    name="questionType"
-                                    label={type.label}
-                                    value={type.value}
-                                    checked={selectedType === type.value}
-                                    onChange={handleTypeChange}
-                                    className="custom-radio"
-                                />
-                            ))}
-                        </div>
-                    </Form>
+                <div className="problem-card d-flex flex-column justify-content-start p-4">
+                    <div className="d-flex flex-column align-items-start w-100">
+                        <span className="fontW-600 mb-2 fontS-16">문제 유형 선택</span>
+                        <p className="fontS-12 C-80 mb-2 C-80">생성하려는 문제 유형을 선택해주세요</p>
+                        <Form className='w-100 mt-4'>
+                            <div className="d-flex flex-column gap-2">
+                                {questionTypes.map((type) => (
+                                    <Form.Check
+                                        key={type.id}
+                                        type="radio"
+                                        id={type.id}
+                                        name="questionType"
+                                        label={type.label}
+                                        value={type.value}
+                                        checked={selectedType === type.value}
+                                        onChange={handleTypeChange}
+                                        className="custom-radio"
+                                    />
+                                ))}
+                            </div>
+                        </Form>
+                    </div>
+                    <div className="d-flex justify-content-center mt-4">
+                        <button className='btn-blue' type="button" onClick={generateQuiz}>
+                            생성하기
+                        </button>   
+                    </div> 
                 </div>
-                <div className="d-flex justify-content-center mt-4">
-                    <button className='btn-blue' type="button">
-                        생성하기
-                    </button>   
-                </div> 
-            </div>
-        </Container>
+            </Container>
+        </>
     );
 };
 
