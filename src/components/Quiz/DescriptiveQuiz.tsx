@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Card, Button, ProgressBar } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 
 interface QuizData {
     data: {
@@ -18,6 +19,7 @@ const DescriptiveQuiz: React.FC<DescriptiveQuizProps> = ({ quizData }) => {
     const [currentIdx, setCurrentIdx] = useState(0);
     const [userAnswer, setUserAnswer] = useState('');
     const [showResult, setShowResult] = useState(false);
+    const navigate = useNavigate();
 
     if (!quizData || !quizData.data || quizData.data.length === 0) {
         return <div>문제가 없습니다.</div>;
@@ -26,6 +28,7 @@ const DescriptiveQuiz: React.FC<DescriptiveQuizProps> = ({ quizData }) => {
     const currentQuiz = quizData.data[currentIdx];
     const total = quizData.data.length;
     const progress = Math.round(((currentIdx + 1) / total) * 100);
+    const isLastQuestion = currentIdx === total - 1;
 
     const handleConfirm = () => {
         if (userAnswer.trim()) setShowResult(true);
@@ -41,6 +44,10 @@ const DescriptiveQuiz: React.FC<DescriptiveQuizProps> = ({ quizData }) => {
         setUserAnswer('');
         setShowResult(false);
         setCurrentIdx((prev) => prev - 1);
+    };
+
+    const handleGoHome = () => {
+        navigate('/');
     };
 
     return (
@@ -109,15 +116,14 @@ const DescriptiveQuiz: React.FC<DescriptiveQuizProps> = ({ quizData }) => {
                 ) : (
                     <Button
                         variant="primary"
-                        onClick={handleNext}
-                        disabled={currentIdx === total - 1}
+                        onClick={isLastQuestion ? handleGoHome : handleNext}
                         style={{
                             padding: '8px 24px',
                             borderRadius: '8px',
                             fontWeight: 500
                         }}
                     >
-                        다음 문제
+                        {isLastQuestion ? '홈으로 돌아가기' : '다음 문제'}
                     </Button>
                 )}
             </div>

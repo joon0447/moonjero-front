@@ -12,7 +12,6 @@ const MultiplePage = () => {
         if (!location.state?.quizData) {
             navigate('/', { replace: true });
         } else {
-            console.log(location.state.quizData);
             setQuizData(location.state.quizData);
         }
     }, [location.state, navigate]);

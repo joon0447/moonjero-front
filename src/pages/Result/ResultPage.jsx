@@ -36,7 +36,6 @@ const ResultPage = () => {
 
     const handleTypeChange = (e) => {
         setSelectedType(e.target.value);
-        console.log(e.target.value);
     };
     
     const generateQuiz = async () => {
@@ -64,10 +63,8 @@ const ResultPage = () => {
                     throw new Error('지원하지 않는 문제 유형입니다.');
             }
 
-            console.log('생성된 문제:', result);
             
         } catch (error) {
-            console.error('문제 생성 중 오류가 발생했습니다:', error);
             alert('문제 생성 중 오류가 발생했습니다.');
         } finally {
             setIsLoading(false);

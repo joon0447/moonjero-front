@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Card, Button, ProgressBar } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 
 interface QuizData {
     data: {
@@ -17,6 +18,7 @@ const ShortQuiz: React.FC<ShortQuizProps> = ({ quizData }) => {
     const [currentIdx, setCurrentIdx] = useState(0);
     const [answer, setAnswer] = useState('');
     const [showResult, setShowResult] = useState(false);
+    const navigate = useNavigate();
 
     if (!quizData || !quizData.data || quizData.data.length === 0) {
         return <div>문제가 없습니다.</div>;
@@ -25,6 +27,7 @@ const ShortQuiz: React.FC<ShortQuizProps> = ({ quizData }) => {
     const currentQuiz = quizData.data[currentIdx];
     const total = quizData.data.length;
     const progress = Math.round(((currentIdx + 1) / total) * 100);
+    const isLastQuestion = currentIdx === total - 1;
 
     const handleAnswerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (!showResult) setAnswer(e.target.value);
@@ -44,6 +47,10 @@ const ShortQuiz: React.FC<ShortQuizProps> = ({ quizData }) => {
         setAnswer('');
         setShowResult(false);
         setCurrentIdx((prev) => prev - 1);
+    };
+
+    const handleGoHome = () => {
+        navigate('/');
     };
 
     return (
@@ -117,15 +124,14 @@ const ShortQuiz: React.FC<ShortQuizProps> = ({ quizData }) => {
                 ) : (
                     <Button
                         variant="primary"
-                        onClick={handleNext}
-                        disabled={currentIdx === total - 1}
+                        onClick={isLastQuestion ? handleGoHome : handleNext}
                         style={{
                             padding: '8px 24px',
                             borderRadius: '8px',
                             fontWeight: 500
                         }}
                     >
-                        다음 문제
+                        {isLastQuestion ? '홈으로 돌아가기' : '다음 문제'}
                     </Button>
                 )}
             </div>

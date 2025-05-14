@@ -1,5 +1,6 @@
 import './Header.css';
 import { useNavigate } from 'react-router-dom';
+import logo from '../../../assets/logo/home-logo.png';
 
 const Header = () => {
     const navigate = useNavigate();
@@ -11,7 +12,7 @@ const Header = () => {
                     className="fontS-18 fontW-600 text-white cursor-pointer" 
                     onClick={() => navigate('/')}
                 >
-                    문제로
+                    <img src={logo} alt="logo" className="logo" />
                 </span>
             </div>
         </header>

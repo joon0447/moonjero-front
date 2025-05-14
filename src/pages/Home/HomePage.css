@@ -3,6 +3,10 @@
     border-radius: 8px;
     transition: all 0.3s ease;
     border-color: #2F9BF3;
+    width: 60%;
+    min-width: 60%;
+    max-width: 60%;
+    cursor: pointer;
 }
 
 .border-dashed:hover {

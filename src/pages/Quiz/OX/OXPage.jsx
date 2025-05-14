@@ -14,7 +14,6 @@ const OXPage = () => {
         if (!location.state?.quizData) {
             navigate('/quiz', { replace: true });
         } else {
-            console.log(location.state.quizData);
             setQuizData(location.state.quizData);
             setUserAnswers(new Array(location.state.quizData.length).fill(''));
         }

@@ -1,3 +1,7 @@
 .header{
     background-color: #2F9BF3;
 }
+
+.logo{
+    cursor: pointer;
+}

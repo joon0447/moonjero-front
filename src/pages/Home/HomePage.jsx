@@ -29,7 +29,6 @@ const HomePage = () => {
         const file = e.dataTransfer.files[0];
         if (file && file.type === 'application/pdf') {
             setSelectedFile(file);
-            console.log('Uploaded file:', file.name);
         } else {
             alert('PDF 파일만 업로드 가능합니다.');
         }
@@ -40,7 +39,6 @@ const HomePage = () => {
         const file = e.target.files[0];
         if (file && file.type === 'application/pdf') {
             setSelectedFile(file);
-            console.log('Selected file:', file.name);
         } else {
             alert('PDF 파일만 업로드 가능합니다.');
         }
@@ -54,11 +52,9 @@ const HomePage = () => {
         try {
             setIsLoading(true);
             const result = await parseText(selectedFile);
-            console.log('문제 생성 결과:', result);
             navigate(`/quiz`, { state: { fileData: result.data } });
         } catch (error) {
-            console.error('문제 생성 중 오류 발생:', error);
-            alert('문제 생성 중 오류가 발생했습니다.');
+            alert(`문제 생성 중 오류가 발생했습니다. 다시 시도해주세요. ${error}`);
         } finally {
             setIsLoading(false);
         }
@@ -84,13 +80,13 @@ const HomePage = () => {
                     }}
                 >
                     <img src={Spinner} alt="로딩 중..." style={{ width: '100px', height: '100px' }} />
-                    <span className="fontS-18 fontW-600 C-white">문제 생성 중...</span>
+                    <span className="fontS-18 fontW-600 C-white">분석 중...</span>
                 </div>
             )}
             <div className="d-flex flex-column align-items-center justify-content-center mt-5">
                 <div className="text-center mb-3">
-                    <h1 className="display-5 fw-bold">PDF를 업로드하면 문제를 만들어 드립니다</h1>
-                    <p className="C-80"><span className="C-blue fontW-600">문제로</span>는 AI 기반 학습 도우미입니다. 학습 자료 PDF 파일을 업로드하면 문제를 만들어 드립니다.</p>
+                    <h1 className="display-5 fw-bold">PDF를 분석하고 문제를 만들어 드립니다</h1>
+                    <p className="C-80"><span className="C-blue fontW-600">문제로</span>는 AI 기반 학습 도우미입니다. 효율적인 학습을 지금 바로 시작하세요.</p>
                 </div>
                 <div 
                     className={`border-dashed p-5 d-flex flex-column align-items-center justify-content-center mb-3 ${isDragging ? 'dragging' : ''}`}
@@ -98,7 +94,6 @@ const HomePage = () => {
                     onDragLeave={handleDragLeave}
                     onDrop={handleDrop}
                     onClick={() => document.getElementById('fileInput').click()}
-                    style={{ cursor: 'pointer' }}
                 > 
                     <input
                         type="file"
@@ -111,7 +106,6 @@ const HomePage = () => {
                     <p className="text-dark fontS-16 fontW-500">
                         {selectedFile ? selectedFile.name : 'PDF 파일을 드래그하거나 클릭하여 업로드하세요.'}
                     </p>
-                    <span className="C-80 fontS-12">지원 파일 형식 : PDF</span>
                     {selectedFile && (
                     <Button 
                         variant="primary" 
@@ -124,7 +118,7 @@ const HomePage = () => {
                     )}
                 </div>
                 <span className="fontS-18 fontW-600">사용 방법</span>
-                <Row className="mt-5">
+                <Row className="mt-5 mb-5">
                     <Col md={4} className="d-flex flex-column align-items-center justify-content-center h-100">
                         <div className="d-flex flex-column align-items-center justify-content-center h-100">
                             <span className="number-box mb-3 fontS-14 fontW-400">1</span>
@@ -135,15 +129,31 @@ const HomePage = () => {
                     <Col md={4} className="d-flex flex-column align-items-center justify-content-center h-100">
                         <div className="d-flex flex-column align-items-center justify-content-center h-100">
                             <span className="number-box mb-3 fontS-14 fontW-400">2</span>
-                            <span className="fontS-14 fontW-500">AI 분석</span>
-                            <span className="fontS-12 C-80">AI가 내용을 분석하고 핵심 개념을 추출합니다.</span>
+                            <span className="fontS-14 fontW-500 text-center">PDF 분석</span>
+                            <span className="fontS-12 C-80 text-center">AI가 파일을 분석하고 핵심 내용을 추출합니다.</span>
                         </div>
                     </Col>
                     <Col md={4} className="d-flex flex-column align-items-center justify-content-center h-100">
                         <div className="d-flex flex-column align-items-center justify-content-center h-100">
                             <span className="number-box mb-3 fontS-14 fontW-400">3</span>
+                            <span className="fontS-14 fontW-500 text-center">문제 유형 선택</span>
+                            <span className="fontS-12 C-80 text-center">객관식, 단답형, 서술형, OX 유형 중 한가지를 선택합니다.</span>
+                        </div>
+                    </Col>
+                </Row>
+                <Row className="mt-5 mb-5">
+                    <Col md={6} className="d-flex flex-column align-items-center justify-content-center h-100">
+                        <div className="d-flex flex-column align-items-center justify-content-center h-100">
+                            <span className="number-box mb-3 fontS-14 fontW-400">4</span>
                             <span className="fontS-14 fontW-500">문제 생성</span>
-                            <span className="fontS-12 C-80">다양한 유형의 문제가 자동으로 생성됩니다.</span>
+                            <span className="fontS-12 C-80 text-center">추출된 내용을 바탕으로 AI가 문제를 생성합니다.</span>
+                        </div>
+                    </Col>
+                    <Col md={6} className="d-flex flex-column align-items-center justify-content-center h-100">
+                        <div className="d-flex flex-column align-items-center justify-content-center h-100">
+                            <span className="number-box mb-3 fontS-14 fontW-400">5</span>
+                            <span className="fontS-14 fontW-500">문제 풀기</span>
+                            <span className="fontS-12 C-80">생성된 문제를 풀고, 정답과 해설을 확인합니다.</span>
                         </div>
                     </Col>
                 </Row>

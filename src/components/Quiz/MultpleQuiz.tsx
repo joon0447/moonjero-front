@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Card, ProgressBar, Button } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 
 interface QuizOption {
 [key: string]: string;
@@ -27,6 +28,7 @@ const MultpleQuiz: React.FC<MultpleQuizProps> = ({ quizData }) => {
 const [currentIdx, setCurrentIdx] = useState(0);
 const [selected, setSelected] = useState<string | null>(null);
 const [showResult, setShowResult] = useState(false);
+const navigate = useNavigate();
 
 if (!quizData || !quizData.data || quizData.data.length === 0) {
     return <div>문제가 없습니다.</div>;
@@ -35,6 +37,7 @@ if (!quizData || !quizData.data || quizData.data.length === 0) {
 const currentQuiz = quizData.data[currentIdx];
 const total = quizData.data.length;
 const progress = Math.round(((currentIdx + 1) / total) * 100);
+const isLastQuestion = currentIdx === total - 1;
 
 const handleSelect = (key: string) => {
     if (!showResult) setSelected(key);
@@ -54,6 +57,10 @@ const handlePrev = () => {
     setSelected(null);
     setShowResult(false);
     setCurrentIdx((prev) => prev - 1);
+};
+
+const handleGoHome = () => {
+    navigate('/');
 };
 
 return (
@@ -152,10 +159,9 @@ return (
             padding: '10px 24px',
             fontWeight: 500
             }}
-            onClick={handleNext}
-            disabled={currentIdx === total - 1}
+            onClick={isLastQuestion ? handleGoHome : handleNext}
         >
-            {currentIdx === total - 1 ? '완료' : '다음 문제'}
+            {isLastQuestion ? '홈으로 돌아가기' : '다음 문제'}
         </Button>
         )}
     </div>
