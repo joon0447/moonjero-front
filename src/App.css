@@ -8,6 +8,18 @@ p{
   margin: 0;
   padding: 0;
 }
+.bg-blue{
+  background-color: #2F9BF3;
+}
+
+.bg-gray{
+  background-color: #F5F5F5;
+}
+
+
+.bg-white{
+  background-color: #fff;
+}
 
 .C-blue{
   color: #2F9BF3;
