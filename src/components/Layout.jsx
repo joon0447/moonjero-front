@@ -7,7 +7,9 @@ import './Layout.css'
 const Layout = () => {
     return (
         <div className="layout-container">
-            <Header />
+            <div className="fixed-header">
+                <Header />
+            </div>
             <main className="main-content">
                 <Outlet />
             </main>
