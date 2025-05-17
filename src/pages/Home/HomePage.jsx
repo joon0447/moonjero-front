@@ -139,7 +139,7 @@ const HomePage = () => {
             </div>
             <Row className="mt-5 justify-content-center">
                 <Col md={3}></Col>
-                <Col md={3}>
+                <Col md={3} className="px-5">
                     <h2 className="fontS-24 fontW-600">빠르게 만드는 시험문제</h2>
                     <p className="fontS-12 fontW-400 C-80">PDF 자료를 업로드하면 AI가 내용을 분석하여<br/>
                     시험에 나올만한 다양한 유형의 문제를 생성합니다.<br/>
@@ -206,7 +206,7 @@ const HomePage = () => {
                     <p className="fontS-12 C-80">생성된 문제를 풀고, 정답과 해설을 확인합니다.</p>
                 </Col>
             </Row>
-            <div className="d-flex flex-column align-items-center justify-content-center mt-5">
+            <div className="d-flex flex-column align-items-center justify-content-center mt-5 px-5">
                 <h2 className="fontS-24 fontW-600 mt-5">주요 기능</h2>
                 <p className="fontS-12 fontW-400 C-80">문제로는 AI를 활용하여 PDF 문서를 분석하고 다양한 유형의 시험문제를 자동으로 생성합니다.</p>
                 <Row className="d-flex align-items-center justify-content-center p-5">
