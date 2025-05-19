@@ -5,3 +5,16 @@
 .logo{
     cursor: pointer;
 }
+
+.login-btn{
+    background-color: #FFFFFF;
+    color: #2F9BF3;
+    border: none;
+    border-radius: 40px;
+    padding: 10px 48px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+

@@ -89,7 +89,7 @@ const HomePage = () => {
                 </div>
             )}
             <div className="d-flex flex-column align-items-center justify-content-center mt-5">
-                <div className="text-center mb-3">
+                <div className="text-center mb-3 px-4">
                     <h1 className="display-5 fw-bold">PDF를 분석하고 문제를 만들어 드립니다</h1>
                     <p className="C-80"><span className="C-blue fontW-600">문제로</span>는 AI 기반 학습 도우미입니다. 효율적인 학습을 지금 바로 시작하세요.</p>
                 </div>
@@ -108,7 +108,7 @@ const HomePage = () => {
                         style={{ display: 'none' }}
                     />
                     <Image src={pdfIcon} alt="PDF 아이콘" className="mb-3 pdf-icon"/>
-                    <p className="text-dark fontS-16 fontW-500">
+                    <p className="text-dark fontS-16 fontW-600">
                         {selectedFile ? selectedFile.name : 'PDF 파일을 드래그하거나 클릭하여 업로드하세요.'}
                     </p>
                     {selectedFile && (
@@ -123,7 +123,7 @@ const HomePage = () => {
                     )}
                 </div>
             </div>
-            <div className="d-flex flex-column align-items-center justify-content-center mt-5">
+            <div className="d-flex flex-column align-items-center justify-content-center mt-5 px-5">
                 <h2 className="fontS-24 fontW-600">시험 준비, 이제 AI와 함께</h2>
                 <p className="fontS-12 fontW-400 C-80">AI로 생성된 예상 시험 문제를 풀며 효율적으로 시험을 준비하세요.</p>
                 <Image 
