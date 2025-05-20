@@ -3,9 +3,16 @@ import KakaoIcon from '../../assets/icons/login/kakao_icon.svg';
 import NaverIcon from '../../assets/icons/login/naver.svg';
 import GoogleIcon from '../../assets/icons/login/google_icon.svg';
 import Logo from '../../assets/logo/logo-icon.svg';
+import { kakaoUrl } from '../../function/url';
 import './Login.css';
 
+
 const Login = ({ onClose }) => {
+    let REST_API_KEY = import.meta.env.VITE_KAKAO_REST_API_KEY;
+    let REDIRECT_URI = kakaoUrl;
+    const kakaoToken = `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${REST_API_KEY}&redirect_uri=${REDIRECT_URI}`;
+
+
     return (
         <div className="login-wrapper" onClick={onClose}>
             <div className="login-box" onClick={(e) => e.stopPropagation()}>
@@ -22,7 +29,7 @@ const Login = ({ onClose }) => {
                 </div>
                 <p className='C-80 fontS-12 mb-5'>로그인 후 더 많은 기능을 사용해보세요.</p>
                 <div className="button-wrapper">
-                    <button className="login-button kakao-button">
+                    <button className="login-button kakao-button" onClick={() => window.location.href = kakaoToken}>
                         <img src={KakaoIcon} alt="카카오 로그인" style={{ width: '24px', height: '24px' }}/>
                         <span className='fontS-12'>카카오로 시작하기</span>
                     </button>
