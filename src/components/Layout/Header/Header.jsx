@@ -22,7 +22,7 @@ const Header = () => {
                     </span>
                     {isAuthenticated ? (
                         <div className="d-flex align-items-center">
-                            <span className="fontS-12 fontW-600 me-3">
+                            <span className="fontS-12 fontW-400 me-2">
                                 {user.email}
                             </span>
                             <button
