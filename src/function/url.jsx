@@ -5,4 +5,7 @@ export const url = 'http://localhost:3000', header = {"Content-Type" : "applicat
 
 
 // 카카오 로그인
-export const kakaoUrl = "http://localhost:3000/api/oauth/kakao";
+export const kakaoUrl = `${url}/api/oauth/kakao`;
+
+//네이버 로그인
+export const naverUrl = `${url}/api/oauth/naver`;

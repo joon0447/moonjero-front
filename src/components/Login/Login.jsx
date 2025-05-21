@@ -3,14 +3,25 @@ import KakaoIcon from '../../assets/icons/login/kakao_icon.svg';
 import NaverIcon from '../../assets/icons/login/naver.svg';
 import GoogleIcon from '../../assets/icons/login/google_icon.svg';
 import Logo from '../../assets/logo/logo-icon.svg';
-import { kakaoUrl } from '../../function/url';
+import { url, kakaoUrl, naverUrl } from '../../function/url';
 import './Login.css';
 
 
 const Login = ({ onClose }) => {
-    let REST_API_KEY = import.meta.env.VITE_KAKAO_REST_API_KEY;
-    let REDIRECT_URI = kakaoUrl;
-    const kakaoToken = `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${REST_API_KEY}&redirect_uri=${REDIRECT_URI}`;
+    // 카카오 로그인
+    let KAKAO_REST_API_KEY = import.meta.env.VITE_KAKAO_REST_API_KEY;
+    let KAKAO_REDIRECT_URI = kakaoUrl;
+    const kakaoToken = `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${KAKAO_REST_API_KEY}&redirect_uri=${KAKAO_REDIRECT_URI}`;
+
+    // 네이버 로그인
+    let NAVER_CLIENT_ID = import.meta.env.VITE_NAVER_CLIENT_ID;
+    let NAVER_REDIRECT_URI = naverUrl;
+    const generateState = () => {
+        return Math.random().toString(36).substring(2, 15);
+    };
+    const state = generateState();
+
+    const naverToken = `https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=${NAVER_CLIENT_ID}&state=${state}&redirect_uri=${NAVER_REDIRECT_URI}`;
 
 
     return (
@@ -33,7 +44,7 @@ const Login = ({ onClose }) => {
                         <img src={KakaoIcon} alt="카카오 로그인" style={{ width: '24px', height: '24px' }}/>
                         <span className='fontS-12'>카카오로 시작하기</span>
                     </button>
-                    <button className="login-button naver-button">
+                    <button className="login-button naver-button" onClick={() => window.location.href = naverToken} >
                         <img src={NaverIcon} alt="네이버 로그인" style={{ width: '16px', height: '16px' }}/>
                         <span className='fontS-12'>네이버로 시작하기</span>
                     </button>
