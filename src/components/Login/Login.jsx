@@ -3,7 +3,7 @@ import KakaoIcon from '../../assets/icons/login/kakao_icon.svg';
 import NaverIcon from '../../assets/icons/login/naver.svg';
 import GoogleIcon from '../../assets/icons/login/google_icon.svg';
 import Logo from '../../assets/logo/logo-icon.svg';
-import { url, kakaoUrl, naverUrl } from '../../function/url';
+import { kakaoUrl, naverUrl, googleUrl } from '../../function/url';
 import './Login.css';
 
 
@@ -20,9 +20,11 @@ const Login = ({ onClose }) => {
         return Math.random().toString(36).substring(2, 15);
     };
     const state = generateState();
-
     const naverToken = `https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=${NAVER_CLIENT_ID}&state=${state}&redirect_uri=${NAVER_REDIRECT_URI}`;
 
+    // 구글 로그인
+    let GOOGLE_REDIRECT_URI = googleUrl;
+    const googleToken = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${import.meta.env.VITE_GOOGLE_CLIENT_ID}&redirect_uri=${GOOGLE_REDIRECT_URI}&response_type=code&scope=email+profile`;
 
     return (
         <div className="login-wrapper" onClick={onClose}>
@@ -49,7 +51,7 @@ const Login = ({ onClose }) => {
                         <span className='fontS-12'>네이버로 시작하기</span>
                     </button>
                     
-                    <button className="login-button google-button">
+                    <button className="login-button google-button" onClick={() => window.location.href = googleToken}>
                         <img src={GoogleIcon} alt="구글 로그인" style={{ width: '24px', height: '24px' }}/>
                         <span className='fontS-12'>구글로 시작하기</span>
                     </button>

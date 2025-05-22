@@ -9,3 +9,6 @@ export const kakaoUrl = `${url}/api/oauth/kakao`;
 
 //네이버 로그인
 export const naverUrl = `${url}/api/oauth/naver`;
+
+//구글 로그인
+export const googleUrl = `${url}/api/oauth/google`;
