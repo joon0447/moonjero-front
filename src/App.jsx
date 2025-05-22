@@ -11,6 +11,7 @@ import ShortPage from './pages/Quiz/Short/ShortPage';
 import OXPage from './pages/Quiz/OX/OXPage';
 import { AuthProvider } from './context/AuthContext';
 import NotFoundPage from './pages/NotFound/NotFoundPage';
+import MyPage from './pages/Mypage/MyPage';
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
             <Route path="quiz/descriptive" element={<DescriptivePage />} />
             <Route path="quiz/short" element={<ShortPage />} />
             <Route path="quiz/ox" element={<OXPage />} />
+            <Route path="mypage" element={<MyPage />} />
           </Route>
           <Route path="/login/success" element={<div />} />
           <Route path="*" element={<NotFoundPage />} />
