@@ -3,6 +3,7 @@ import { url } from "../url";
 export const generateDescriptive = async (text, fileData) => {
     try {
         const response = await fetch(`${url}/api/generate/descriptive`, {
+            credentials: 'include',
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

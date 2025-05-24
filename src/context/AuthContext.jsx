@@ -1,5 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { url } from '../function/url.jsx';
 
 const AuthContext = createContext(null);
 
@@ -14,10 +15,9 @@ export const AuthProvider = ({ children }) => {
         const id = urlParams.get('id');
         const platformId = urlParams.get('platformId');
         const platform = urlParams.get('platform');
-        const access_token = urlParams.get('access_token');
         const email = urlParams.get('email');
 
-        if (id && platformId && platform && access_token) {
+        if (id && platformId && platform) {
             const userData = {
                 id,
                 platformId,
@@ -27,7 +27,6 @@ export const AuthProvider = ({ children }) => {
             setUser(userData);
             setIsAuthenticated(true);
             localStorage.setItem('user', JSON.stringify(userData));
-            localStorage.setItem('access_token', access_token);
             
             // URL 파라미터 제거하고 홈으로 리다이렉트
             window.history.replaceState({}, document.title, window.location.pathname);
@@ -35,19 +34,30 @@ export const AuthProvider = ({ children }) => {
         } else {
             // 로컬 스토리지에서 사용자 정보 확인
             const storedUser = localStorage.getItem('user');
-            const token = localStorage.getItem('access_token');
-            if (storedUser && token) {
+            if (storedUser) {
                 setUser(JSON.parse(storedUser));
                 setIsAuthenticated(true);
             }
         }
     }, [navigate]);
 
-    const logout = () => {
-        localStorage.removeItem('user');
-        localStorage.removeItem('access_token');
-        setUser(null);
-        setIsAuthenticated(false);
+    const logout = async () => {
+        try {
+            await fetch(`${url}/api/oauth/logout`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+        } catch (error) {
+            console.error('Logout error:', error);
+        } finally {
+            localStorage.removeItem('user');
+            setUser(null);
+            setIsAuthenticated(false);
+            navigate('/');
+        }
     };
 
     return (

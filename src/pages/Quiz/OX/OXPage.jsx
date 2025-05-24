@@ -22,7 +22,7 @@ const OXPage = () => {
 
     return (
         <Container className="mt-5">
-            <h2 className="text-center mb-4 fontW-600">OX 문제</h2>
+            <h2 className="text-center mb-5 fontW-600">OX 문제</h2>
             {!showResults ? (
                 <div>
                     <OXQuiz quizData={quizData} />

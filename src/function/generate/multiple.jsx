@@ -3,6 +3,7 @@ import { url } from "../url";
 export const generateMultiple = async (text, fileData) => {
     try {
         const response = await fetch(`${url}/api/generate/multiple`, {
+            credentials: 'include',
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

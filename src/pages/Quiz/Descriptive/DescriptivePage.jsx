@@ -22,7 +22,7 @@ const DescriptivePage = () => {
 
     return (
         <Container className="mt-5">
-            <h2 className="text-center mb-4 fontW-600">서술형 문제</h2>
+            <h2 className="text-center mb-5 fontW-600">서술형 문제</h2>
             {!showResults ? (
                 <div>
                     <DescriptiveQuiz quizData={quizData} />

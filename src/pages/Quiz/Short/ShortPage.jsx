@@ -18,7 +18,7 @@ const ShortPage = () => {
 
     return (
         <Container className="mt-5">
-            <h2 className="text-center mb-2 fontW-600">단답형 문제</h2>
+            <h2 className="text-center mb-5 fontW-600">단답형 문제</h2>
             {quizData && (
                 <div className="quiz-container">
                     <ShortQuiz quizData={quizData} />

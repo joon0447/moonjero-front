@@ -18,7 +18,7 @@ const MultiplePage = () => {
 
     return (
         <Container className="mt-5">
-            <h2 className="text-center mb-2 fontW-600">객관식 문제</h2>
+            <h2 className="text-center fontW-600 mb-5">객관식 문제</h2>
             {quizData && (
                 <div className="quiz-container">
                     <MultpleQuiz quizData={quizData} />

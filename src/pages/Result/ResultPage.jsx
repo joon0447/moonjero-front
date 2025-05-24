@@ -110,7 +110,8 @@ const ResultPage = () => {
                 <div className="problem-card d-flex flex-column justify-content-start p-4">
                     <div className="d-flex flex-column align-items-start w-100">
                         <span className="fontW-600 mb-2 fontS-16">문제 유형 선택</span>
-                        <p className="fontS-12 C-80 mb-2 C-80">생성하려는 문제 유형을 선택해주세요</p>
+                        <p className="fontS-12 mb-2 C-80">생성하려는 문제 유형을 선택해주세요</p>
+                        <p className='fontS-12 mb-2 C-red fontW-500'>* 비로그인으로 사용 시, 문제 생성 기록이 저장되지 않습니다.</p>
                         <Form className='w-100 mt-4'>
                             <div className="d-flex flex-column gap-2">
                                 {questionTypes.map((type) => (

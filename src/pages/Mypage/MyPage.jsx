@@ -6,10 +6,41 @@ import GoogleIcon from "../../assets/icons/header-login/google-icon.svg";
 import KaKaoIcon from "../../assets/icons/header-login/kakao-icon.png";
 import "./MyPage.css";
 import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { url } from "../../function/url";
+import QuizList from "../../components/My/QuizList";
 
 const MyPage = () => {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
+    const [quizs, setQuizs] = useState([]);
+
+    useEffect(() => {
+        const fetchQuizs = async () => {
+            try {
+                const response = await fetch(`${url}/api/user/quizs`, {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('서버 응답이 올바르지 않습니다.');
+                }
+
+                const data = await response.json();
+                console.log(data);
+                setQuizs(data);
+            } catch (error) {
+                console.error('문제 목록을 가져오는 중 오류가 발생했습니다:', error);
+            }
+        };
+
+        fetchQuizs();
+    }, []);
+
     return (
         <Container>
             <h2 className="fontW-600 mt-4 mb-4">내 정보</h2>
@@ -53,7 +84,7 @@ const MyPage = () => {
             {/* 문제 보관함 */}
             <span className="fontS-12 fontW-500 mt-2 C-80">내 문제 보관함</span>
             <Card className="mt-3 p-3 gap-2 mb-3">
-            <span className="fontS-12 fontW-500 C-80">준비중입니다..</span>
+            <QuizList quizs={quizs} />
             </Card>
         </Container>
     )
