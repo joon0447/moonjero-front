@@ -9,19 +9,30 @@ import MultiplePage from './pages/Quiz/Multiple/MultiplePage';
 import DescriptivePage from './pages/Quiz/Descriptive/DescriptivePage';
 import ShortPage from './pages/Quiz/Short/ShortPage';
 import OXPage from './pages/Quiz/OX/OXPage';
+import { AuthProvider } from './context/AuthContext';
+import NotFoundPage from './pages/NotFound/NotFoundPage';
+import MyPage from './pages/Mypage/MyPage';
+import UserQuiz from './pages/Quiz/User/UserQuiz';
+
 function App() {
   return (
     <Router>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="quiz" element={<ResultPage />} />
-          <Route path="quiz/multiple" element={<MultiplePage />} />
-          <Route path="quiz/descriptive" element={<DescriptivePage />} />
-          <Route path="quiz/short" element={<ShortPage />} />
-          <Route path="quiz/ox" element={<OXPage />} />
-        </Route>
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="quiz" element={<ResultPage />} />
+            <Route path="quiz/:id" element={<UserQuiz />} />
+            <Route path="quiz/multiple" element={<MultiplePage />} />
+            <Route path="quiz/descriptive" element={<DescriptivePage />} />
+            <Route path="quiz/short" element={<ShortPage />} />
+            <Route path="quiz/ox" element={<OXPage />} />
+            <Route path="mypage" element={<MyPage />} />
+          </Route>
+          <Route path="/login/success" element={<div />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </AuthProvider>
     </Router>
   )
 }

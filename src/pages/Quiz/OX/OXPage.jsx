@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import { useLocation, useNavigate } from 'react-router-dom';
 import OXQuiz from '../../../components/Quiz/OXQuiz';
@@ -10,6 +10,15 @@ const OXPage = () => {
     const [userAnswers, setUserAnswers] = useState([]);
     const [showResults, setShowResults] = useState(false);
 
+    const scriptElement = useRef(null);
+
+    useEffect(() => {
+        const script = document.createElement('script');
+        script.setAttribute('src', 'https://t1.daumcdn.net/kas/static/ba.min.js');
+        script.setAttribute('charst', 'utf-8');
+        script.setAttribute('async', 'true');
+        scriptElement.current?.appendChild(script);
+    }, []);
     useEffect(() => {   
         if (!location.state?.quizData) {
             navigate('/quiz', { replace: true });
@@ -22,7 +31,7 @@ const OXPage = () => {
 
     return (
         <Container className="mt-5">
-            <h2 className="text-center mb-4 fontW-600">OX 문제</h2>
+            <h2 className="text-center mb-5 fontW-600">OX 문제</h2>
             {!showResults ? (
                 <div>
                     <OXQuiz quizData={quizData} />
@@ -37,6 +46,15 @@ const OXPage = () => {
                     </div>
                 </div>
             )}
+            <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+                <ins
+                    className="kakao_ad_area"
+                    style={{ display: "none" }}
+                    data-ad-unit="DAN-bRSvkU4z2v9EO3kS"
+                    data-ad-width="728"
+                    data-ad-height="90"
+                />
+            </div>
         </Container>
     );
 };

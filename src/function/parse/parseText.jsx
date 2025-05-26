@@ -6,6 +6,7 @@ export const parseText = async (file) => {
         formData.append('file', file);
 
         const response = await fetch(`${url}/api/parse/text`, {
+            credentials: 'include',
             method: 'POST',
             body: formData
         });

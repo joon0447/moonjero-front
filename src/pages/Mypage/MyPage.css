@@ -1,0 +1,21 @@
+
+.C-google{
+    color : #4285F4;
+}
+
+.C-naver{
+    color : #03C75A;
+}
+
+.C-kakao{
+    color : #d8c410;
+}
+
+.logout-button{
+    border: 1px solid #FF5A5A;
+    color: #FF5A5A;
+    background: white;
+    border-radius: 6px;
+    margin-top: 32px;
+    align-self: flex-start;
+}

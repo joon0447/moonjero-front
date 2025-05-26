@@ -3,6 +3,7 @@ import { url } from "../url";
 export const generateOx = async (text, fileData) => {
     try {
         const response = await fetch(`${url}/api/generate/ox`, {
+            credentials: 'include',
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
