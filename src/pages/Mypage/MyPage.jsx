@@ -9,6 +9,7 @@ import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { url } from "../../function/url";
 import QuizList from "../../components/My/QuizList";
+import Spinner from "../../assets/spinner.gif";
 
 const MyPage = () => {
     const { user, logout } = useAuth();
@@ -40,6 +41,29 @@ const MyPage = () => {
 
         fetchQuizs();
     }, []);
+
+    if (!user) {
+        return (
+            <div 
+                style={{
+                    position: 'fixed',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    zIndex: 1000
+                }}
+            >
+                <img src={Spinner} alt="로딩 중..." style={{ width: '100px', height: '100px' }} />
+                <span className="fontS-18 fontW-600 mt-3">로딩 중...</span>
+            </div>
+        );
+    }
 
     return (
         <Container>
