@@ -272,17 +272,7 @@ const HomePage = () => {
                     </Col>
                 </Row>
             </div>
-            {/* PC 광고 배너 */}
-            <div ref={scriptElement}>
-                    <ins
-                        className="kakao_ad_area"
-                        style={{ display: "none" }}
-                        data-ad-unit="DAN-EVaa1R0pyKlR0QMY"
-                        data-ad-width="728"
-                        data-ad-height="90"
-                        />
-                </div>
-            <div className="d-flex flex-column align-items-center justify-content-center mt-5">
+            <div className="d-flex flex-column align-items-center justify-content-center mt-5 mb-5">
                 <h2 className="fontS-24 fontW-600">지금 바로 시작하세요</h2>
                 <p className="fontS-12 fontW-400 C-80">빠르게 생성되는 시험 문제를 지금 바로 만나보세요.</p>
                 <button
@@ -292,7 +282,6 @@ const HomePage = () => {
                     무료로 시작하기
                 </button>
             </div>
-            
         </>
     );
 }
