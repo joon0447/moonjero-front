@@ -3,7 +3,7 @@ import './HomePage.css';
 import pdfIcon from '../../assets/icons/pdf-icon.png';
 import quizImage from "../../assets/images/home-quiz.svg";
 import quizImage2 from "../../assets/images/home-quiz2.svg";
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { parseText } from '../../function/parse/parseText';
 import Spinner from "../../assets/spinner.gif";
 import { useNavigate } from 'react-router-dom';
@@ -16,6 +16,15 @@ const HomePage = () => {
     const [selectedFile, setSelectedFile] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
+    const scriptElement = useRef(null);
+
+    useEffect(() => {
+        const script = document.createElement('script');
+        script.setAttribute('src', 'https://t1.daumcdn.net/kas/static/ba.min.js');
+        script.setAttribute('charst', 'utf-8');
+        script.setAttribute('async', 'true');
+        scriptElement.current?.appendChild(script);
+    }, []);
 
     const handleDragOver = useCallback((e) => {
         e.preventDefault();
@@ -123,6 +132,15 @@ const HomePage = () => {
                     )}
                 </div>
             </div>
+            <div ref={scriptElement}>
+                    <ins
+                        className="kakao_ad_area"
+                        style={{ display: "none" }}
+                        data-ad-unit="DAN-80xTU72xSUoZvacU"
+                        data-ad-width="300"
+                        data-ad-height="250"
+                        />
+                </div>
             <div className="d-flex flex-column align-items-center justify-content-center mt-5">
                 <h2 className="fontS-24 fontW-600">시험 준비, 이제 AI와 함께</h2>
                 <p className="fontS-12 fontW-400 C-80">AI로 생성된 예상 시험 문제를 풀며 효율적으로 시험을 준비하세요.</p>
@@ -254,7 +272,7 @@ const HomePage = () => {
                     </Col>
                 </Row>
             </div>
-            <div className="d-flex flex-column align-items-center justify-content-center mt-5">
+            <div className="d-flex flex-column align-items-center justify-content-center mt-5 mb-5">
                 <h2 className="fontS-24 fontW-600">지금 바로 시작하세요</h2>
                 <p className="fontS-12 fontW-400 C-80">빠르게 생성되는 시험 문제를 지금 바로 만나보세요.</p>
                 <button
@@ -264,7 +282,6 @@ const HomePage = () => {
                     무료로 시작하기
                 </button>
             </div>
-            
         </>
     );
 }
