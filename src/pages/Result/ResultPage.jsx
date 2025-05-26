@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef} from 'react';
 import { Container, Row, Col, Card, Image, Form } from 'react-bootstrap';
 import { useNavigate, useLocation } from 'react-router-dom';
 import './ResultPage.css';
@@ -15,6 +15,15 @@ const ResultPage = () => {
     const [fileData, setFileData] = useState(location.state?.fileData || null);
     const [selectedType, setSelectedType] = useState('객관식');
     const [isLoading, setIsLoading] = useState(false);
+    const scriptElement = useRef(null);
+
+    useEffect(() => {
+        const script = document.createElement('script');
+        script.setAttribute('src', 'https://t1.daumcdn.net/kas/static/ba.min.js');
+        script.setAttribute('charst', 'utf-8');
+        script.setAttribute('async', 'true');
+        scriptElement.current?.appendChild(script);
+    }, []);
 
     const questionTypes = [
         { id: 'type-objective', value: '객관식', label: '객관식' },
@@ -97,6 +106,16 @@ const ResultPage = () => {
             <Container className="mt-5">
                 <h2 className="text-center mb-2 fontW-600">PDF 분석이 완료되었습니다</h2>
                 <p className="text-center mb-4 fontW-400 C-80">아래 절차를 진행해주세요.</p>
+                { /*PC 가로 광고 배너 */}
+                <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+                    <ins
+                        className="kakao_ad_area"
+                        style={{ display: "none" }}
+                        data-ad-unit="DAN-sezlJzR0lHBw46hj"
+                        data-ad-width="728"
+                        data-ad-height="90"
+                        />
+                </div>
                 <div className="info-card p-4 mb-5">
                     <div className="d-flex align-items-center">
                         <Image src={pdfIcon} alt="PDF 아이콘" className="mb-3 pdf-icon me-3"/>

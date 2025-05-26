@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import { useLocation, useNavigate } from 'react-router-dom';
 import DescriptiveQuiz from '../../../components/Quiz/DescriptiveQuiz';
@@ -9,6 +9,15 @@ const DescriptivePage = () => {
     const [quizData, setQuizData] = useState(location.state?.quizData || null);
     const [userAnswers, setUserAnswers] = useState([]);
     const [showResults, setShowResults] = useState(false);
+    const scriptElement = useRef(null);
+
+    useEffect(() => {
+        const script = document.createElement('script');
+        script.setAttribute('src', 'https://t1.daumcdn.net/kas/static/ba.min.js');
+        script.setAttribute('charst', 'utf-8');
+        script.setAttribute('async', 'true');
+        scriptElement.current?.appendChild(script);
+    }, []);
 
     useEffect(() => {   
         if (!location.state?.quizData) {
@@ -19,10 +28,10 @@ const DescriptivePage = () => {
         }
     }, [location.state, navigate]);
 
-
     return (
         <Container className="mt-5">
             <h2 className="text-center mb-5 fontW-600">서술형 문제</h2>
+            {/* PC 광고 배너 */}
             {!showResults ? (
                 <div>
                     <DescriptiveQuiz quizData={quizData} />
@@ -37,6 +46,15 @@ const DescriptivePage = () => {
                     </div>
                 </div>
             )}
+            <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+                <ins
+                    className="kakao_ad_area"
+                    style={{ display: "none" }}
+                    data-ad-unit="DAN-zJghHGwOdZXBE7d8"
+                    data-ad-width="728"
+                    data-ad-height="90"
+                />
+            </div>
         </Container>
     );
 };

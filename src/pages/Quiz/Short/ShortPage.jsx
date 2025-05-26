@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Container } from 'react-bootstrap';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ShortQuiz from '../../../components/Quiz/ShortQuiz';
@@ -7,6 +7,15 @@ const ShortPage = () => {
     const location = useLocation();
     const navigate = useNavigate();
     const [quizData, setQuizData] = useState(location.state?.quizData || null);
+    const scriptElement = useRef(null);
+
+    useEffect(() => {
+        const script = document.createElement('script');
+        script.setAttribute('src', 'https://t1.daumcdn.net/kas/static/ba.min.js');
+        script.setAttribute('charst', 'utf-8');
+        script.setAttribute('async', 'true');
+        scriptElement.current?.appendChild(script);
+    }, []);
 
     useEffect(() => {
         if (!location.state?.quizData) {
@@ -24,7 +33,15 @@ const ShortPage = () => {
                     <ShortQuiz quizData={quizData} />
                 </div>
             )}
-
+            <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+                <ins
+                    className="kakao_ad_area"
+                    style={{ display: "none" }}
+                    data-ad-unit="DAN-yoiGVtX9oxfYA6N0"
+                    data-ad-width="728"
+                    data-ad-height="90"
+                />
+            </div>
         </Container>
     );
 };

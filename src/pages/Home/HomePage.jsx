@@ -3,7 +3,7 @@ import './HomePage.css';
 import pdfIcon from '../../assets/icons/pdf-icon.png';
 import quizImage from "../../assets/images/home-quiz.svg";
 import quizImage2 from "../../assets/images/home-quiz2.svg";
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { parseText } from '../../function/parse/parseText';
 import Spinner from "../../assets/spinner.gif";
 import { useNavigate } from 'react-router-dom';
@@ -16,6 +16,15 @@ const HomePage = () => {
     const [selectedFile, setSelectedFile] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
+    const scriptElement = useRef(null);
+
+    useEffect(() => {
+        const script = document.createElement('script');
+        script.setAttribute('src', 'https://t1.daumcdn.net/kas/static/ba.min.js');
+        script.setAttribute('charst', 'utf-8');
+        script.setAttribute('async', 'true');
+        scriptElement.current?.appendChild(script);
+    }, []);
 
     const handleDragOver = useCallback((e) => {
         e.preventDefault();
@@ -92,6 +101,15 @@ const HomePage = () => {
                 <div className="text-center mb-3 px-4">
                     <h1 className="display-5 fw-bold">PDF를 분석하고 문제를 만들어 드립니다</h1>
                     <p className="C-80"><span className="C-blue fontW-600">문제로</span>는 AI 기반 학습 도우미입니다. 효율적인 학습을 지금 바로 시작하세요.</p>
+                </div>
+                <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+                    <ins
+                        className="kakao_ad_area"
+                        style={{ display: "none" }}
+                        data-ad-unit="DAN-aSizef3gff6jc0W3"
+                        data-ad-width="728"
+                        data-ad-height="90"
+                        />
                 </div>
                 <div 
                     className={`border-dashed p-5 d-flex flex-column align-items-center justify-content-center mb-3 ${isDragging ? 'dragging' : ''}`}
@@ -254,6 +272,16 @@ const HomePage = () => {
                     </Col>
                 </Row>
             </div>
+            {/* PC 광고 배너 */}
+            <div ref={scriptElement}>
+                    <ins
+                        className="kakao_ad_area"
+                        style={{ display: "none" }}
+                        data-ad-unit="DAN-EVaa1R0pyKlR0QMY"
+                        data-ad-width="728"
+                        data-ad-height="90"
+                        />
+                </div>
             <div className="d-flex flex-column align-items-center justify-content-center mt-5">
                 <h2 className="fontS-24 fontW-600">지금 바로 시작하세요</h2>
                 <p className="fontS-12 fontW-400 C-80">빠르게 생성되는 시험 문제를 지금 바로 만나보세요.</p>
