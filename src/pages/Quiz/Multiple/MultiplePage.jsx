@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card, Image } from 'react-bootstrap';
 import { useLocation, useNavigate } from 'react-router-dom';
-import MultpleQuiz from '../../../components/Quiz/MultpleQuiz';
+import MultpleQuiz from '../../../components/Quiz/MultipleQuiz';
 
 const MultiplePage = () => {
     const location = useLocation();
@@ -15,6 +15,7 @@ const MultiplePage = () => {
             setQuizData(location.state.quizData);
         }
     }, [location.state, navigate]);
+    console.log(quizData);
 
     return (
         <Container className="mt-5">

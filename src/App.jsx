@@ -12,6 +12,7 @@ import OXPage from './pages/Quiz/OX/OXPage';
 import { AuthProvider } from './context/AuthContext';
 import NotFoundPage from './pages/NotFound/NotFoundPage';
 import MyPage from './pages/Mypage/MyPage';
+import UserQuiz from './pages/Quiz/User/UserQuiz';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
           <Route path="/" element={<Layout />}>
             <Route index element={<HomePage />} />
             <Route path="quiz" element={<ResultPage />} />
+            <Route path="quiz/:id" element={<UserQuiz />} />
             <Route path="quiz/multiple" element={<MultiplePage />} />
             <Route path="quiz/descriptive" element={<DescriptivePage />} />
             <Route path="quiz/short" element={<ShortPage />} />

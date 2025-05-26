@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Card, Badge, Button, Row, Col } from 'react-bootstrap';
 import { format } from 'date-fns';
 import { ko } from 'date-fns/locale';
+import { useNavigate } from 'react-router-dom';
 
 interface Quiz {
     _id: string;
@@ -25,6 +26,7 @@ const formatRawDate = (isoString: string) => {
 };
 
 const QuizList: React.FC<QuizListProps> = ({ quizs }) => {
+    const navigate = useNavigate();
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 5;
     const totalPages = Math.ceil((quizs?.data?.length || 0) / itemsPerPage);
@@ -83,7 +85,7 @@ const QuizList: React.FC<QuizListProps> = ({ quizs }) => {
                                     <div className="text-secondary" style={{ minWidth: '120px', textAlign: 'right', fontSize: '0.95rem' }}>
                                         {formatRawDate(quiz.createdAt)}
                                     </div>
-                                    <Button variant="primary" style={{ minWidth: '60px' }}>보기</Button>
+                                    <Button variant="primary" onClick={() => navigate(`/quiz/${quiz._id}`)} style={{ minWidth: '60px' }}>보기</Button>
                                 </div>
                             </Card.Body>
                         </Card>
