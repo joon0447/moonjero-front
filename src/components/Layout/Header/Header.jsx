@@ -82,7 +82,7 @@ const Header = () => {
                     ) : (
                         <button
                             className="login-btn fontS-12 fontW-600"
-                            onClick={() => setShowLogin(true)}
+                            onClick={() => navigate('/login')}
                         >
                             로그인
                         </button>

@@ -13,6 +13,7 @@ import { AuthProvider } from './context/AuthContext';
 import NotFoundPage from './pages/NotFound/NotFoundPage';
 import MyPage from './pages/Mypage/MyPage';
 import UserQuiz from './pages/Quiz/User/UserQuiz';
+import LoginPage from './pages/Login/LoginPage';
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
             <Route path="mypage" element={<MyPage />} />
           </Route>
           <Route path="/login/success" element={<div />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </AuthProvider>
