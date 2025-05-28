@@ -282,6 +282,15 @@ const HomePage = () => {
                     무료로 시작하기
                 </button>
             </div>
+            <div ref={scriptElement} className='d-flex justify-content-center'>
+                    <ins
+                        className="kakao_ad_area"
+                        style={{ display: "none" }}
+                        data-ad-unit="DAN-EVaa1R0pyKlR0QMY"
+                        data-ad-width="728"
+                        data-ad-height="90"
+                        />
+                </div>
         </>
     );
 }
