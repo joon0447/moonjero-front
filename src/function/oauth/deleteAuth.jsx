@@ -3,7 +3,7 @@ import { url } from "../url";
 export const deleteAuth = async () => {
     try {
         const response = await fetch(`${url}/api/oauth/delete`, {
-            method: 'POST',
+            method: 'DELETE',
             credentials: 'include',
             headers: {
                 'Content-Type': 'application/json',
