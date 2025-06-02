@@ -1,3 +1,4 @@
+import { url } from "../url";
 
 export const deleteAuth = async () => {
     try {
