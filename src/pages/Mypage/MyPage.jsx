@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { url } from "../../function/url";
 import QuizList from "../../components/My/QuizList";
 import Spinner from "../../assets/spinner.gif";
+import { deleteAuth } from "../../function/oauth/deleteAuth";
 
 const MyPage = () => {
     const { user, logout } = useAuth();
@@ -95,16 +96,24 @@ const MyPage = () => {
                     <span className="fontS-12 fontW-500 C-80">이메일</span>
                     <span className="fontS-14 fontW-500">{user.email}</span>
                 </div>
-                <button className="logout-button py-2 px-3 fontS-12 fontW-500" onClick={() => {
-                    logout();
-                    navigate('/');
-                }}>로그아웃</button>
+                <div className="d-flex gap-3">
+                    <button className="logout-button py-2 px-3 fontS-12 fontW-500" onClick={() => {
+                        logout();
+                        navigate('/');
+                    }}>로그아웃</button>
+                    <button className="logout-button py-2 px-3 fontS-12 fontW-500" onClick={() => {
+                        deleteAuth();
+                        logout();
+                        navigate('/');
+                    }}>회원탈퇴</button>
+                </div>
+                
             </Card>
             {/* 구독 정보 */}
-            <span className="fontS-12 fontW-500 mt-2 C-80">내 구독 정보</span>
+            {/* <span className="fontS-12 fontW-500 mt-2 C-80">내 구독 정보</span>
             <Card className="mt-3 p-3 gap-2 mb-3">
             <span className="fontS-12 fontW-500 C-80">준비중입니다..</span>
-            </Card>
+            </Card> */}
             {/* 문제 보관함 */}
             <span className="fontS-12 fontW-500 mt-2 C-80">내 문제 보관함</span>
             <Card className="mt-3 p-3 gap-2 mb-3">
