@@ -33,7 +33,6 @@ const MyPage = () => {
                 }
 
                 const data = await response.json();
-                console.log(data);
                 setQuizs(data);
             } catch (error) {
                 console.error('문제 목록을 가져오는 중 오류가 발생했습니다:', error);
