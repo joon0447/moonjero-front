@@ -64,3 +64,24 @@
     padding: 12px 40px;
     transition: background-color 0.3s ease;
 }
+
+.notice-bar {
+    transition: all 0.3s ease;
+    background-color: #6f42c1;
+    padding: 10px 0;
+    cursor: pointer;
+    width: 100%;
+}
+
+.notice-bar:hover {
+    background-color: #5a32a3 !important;
+}
+
+.notice-bar svg {
+    color: white;
+    transition: color 0.2s ease;
+}
+
+.notice-bar svg:hover {
+    color: #e9ecef;
+}
