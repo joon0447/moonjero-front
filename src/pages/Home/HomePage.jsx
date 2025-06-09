@@ -9,12 +9,14 @@ import Spinner from "../../assets/spinner.gif";
 import { useNavigate } from 'react-router-dom';
 import { RiRobot3Fill } from "react-icons/ri";
 import { FaRegNoteSticky } from "react-icons/fa6"
-import { IoTimeOutline } from "react-icons/io5";;
+import { IoTimeOutline } from "react-icons/io5";
+import { IoClose } from "react-icons/io5";
 
 const HomePage = () => {
     const [isDragging, setIsDragging] = useState(false);
     const [selectedFile, setSelectedFile] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
+    const [showNotice, setShowNotice] = useState(true);
     const navigate = useNavigate();
     const scriptElement = useRef(null);
 
@@ -74,8 +76,33 @@ const HomePage = () => {
         }
     }, [selectedFile, navigate]);
 
+    // 개선하기 구글 폼 
+    const handleNoticeClick = useCallback(() => {
+        window.open('https://docs.google.com/forms/d/e/1FAIpQLSco5Yd3V_onkqmUAmGtyVFEqoi149hllz_LovFCuBeZOn2DUw/viewform?usp=header', '_blank');
+    }, []);
+
+    const handleCloseNotice = useCallback((e) => {
+        e.stopPropagation();
+        setShowNotice(false);
+    }, []);
+
     return (
         <>
+            {showNotice && (
+                <div 
+                    className="notice-bar d-flex align-items-center justify-content-center position-relative"
+                    onClick={handleNoticeClick}
+
+                >
+                    <span className="fontS-14 fontW-500" style={{ color: 'white' }}>✍️ 더 나은 문제로를 위해 여기를 눌러 설문조사에 참여해주세요!</span>
+                    <IoClose 
+                        className="position-absolute" 
+                        style={{ right: '20px', color: 'white' }}
+                        onClick={handleCloseNotice}
+                        size={20}
+                    />
+                </div>
+            )}
             {isLoading && (
                 <div 
                     style={{
