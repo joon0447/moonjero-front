@@ -11,6 +11,7 @@ import { url } from "../../function/url";
 import QuizList from "../../components/My/QuizList";
 import Spinner from "../../assets/spinner.gif";
 import { deleteAuth } from "../../function/oauth/deleteAuth";
+import { isMobile } from 'react-device-detect';
 
 const MyPage = () => {
     const { user, logout } = useAuth();
