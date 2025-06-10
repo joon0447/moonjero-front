@@ -30,8 +30,6 @@ const UserQuiz = () => {
                 const data = await response.json();
                 setType(data.type);
                 setQuizData(data);
-                console.log(data.type);
-                console.log(data);
             } catch (error) {
                 console.error('퀴즈 데이터를 가져오는 중 오류가 발생했습니다:', error);
                 navigate('/quiz', { replace: true });

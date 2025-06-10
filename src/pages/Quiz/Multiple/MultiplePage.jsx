@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Container, Row, Col, Card, Image } from 'react-bootstrap';
 import { useLocation, useNavigate } from 'react-router-dom';
 import MultpleQuiz from '../../../components/Quiz/MultipleQuiz';
+import { isMobile } from 'react-device-detect';
 
 const MultiplePage = () => {
     const location = useLocation();
@@ -23,7 +24,7 @@ const MultiplePage = () => {
             setQuizData(location.state.quizData);
         }
     }, [location.state, navigate]);
-    console.log(quizData);
+
 
     return (
         <Container className="mt-5">
@@ -33,7 +34,15 @@ const MultiplePage = () => {
                     <MultpleQuiz quizData={quizData} />
                 </div>
             )}
-            <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+            {isMobile ? (
+                <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+                    <ins className="kakao_ad_area" style={{ display: "none" }}
+                    data-ad-unit = "DAN-1aoLKlpu2UDKxic4"
+                    data-ad-width = "320"
+                    data-ad-height = "100"/>
+                </div>
+            ) : (
+                <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
                 <ins
                     className="kakao_ad_area"
                     style={{ display: "none" }}
@@ -42,6 +51,8 @@ const MultiplePage = () => {
                     data-ad-height="90"
                 />
             </div>
+            )}
+
         </Container>
     );
 };

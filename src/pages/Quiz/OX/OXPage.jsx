@@ -2,6 +2,8 @@ import React, { useEffect, useState, useRef } from 'react';
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import { useLocation, useNavigate } from 'react-router-dom';
 import OXQuiz from '../../../components/Quiz/OXQuiz';
+import { isMobile } from 'react-device-detect';
+
 
 const OXPage = () => {
     const location = useLocation();
@@ -46,7 +48,15 @@ const OXPage = () => {
                     </div>
                 </div>
             )}
-            <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+            {isMobile ? (
+                <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+                <ins className="kakao_ad_area" style={{ display: "none" }}
+                data-ad-unit = "DAN-zAjsBxDVN8ifxfWK"
+                data-ad-width = "320"
+                data-ad-height = "100"/>
+                </div>
+            ) : (
+                <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
                 <ins
                     className="kakao_ad_area"
                     style={{ display: "none" }}
@@ -55,6 +65,8 @@ const OXPage = () => {
                     data-ad-height="90"
                 />
             </div>
+            )}
+
         </Container>
     );
 };

@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import { useLocation, useNavigate } from 'react-router-dom';
 import DescriptiveQuiz from '../../../components/Quiz/DescriptiveQuiz';
+import { isMobile } from 'react-device-detect';
 
 const DescriptivePage = () => {
     const location = useLocation();
@@ -31,7 +32,6 @@ const DescriptivePage = () => {
     return (
         <Container className="mt-5">
             <h2 className="text-center mb-5 fontW-600">서술형 문제</h2>
-            {/* PC 광고 배너 */}
             {!showResults ? (
                 <div>
                     <DescriptiveQuiz quizData={quizData} />
@@ -46,7 +46,15 @@ const DescriptivePage = () => {
                     </div>
                 </div>
             )}
-            <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+            {isMobile ? (
+                <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+                    <ins className="kakao_ad_area" style={{ display: "none" }}
+                    data-ad-unit = "DAN-h1LYy2CGxZaVo1L9"
+                    data-ad-width = "320"
+                    data-ad-height = "100"/>
+                </div>
+            ) : (
+                <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
                 <ins
                     className="kakao_ad_area"
                     style={{ display: "none" }}
@@ -55,6 +63,8 @@ const DescriptivePage = () => {
                     data-ad-height="90"
                 />
             </div>
+            )}
+
         </Container>
     );
 };

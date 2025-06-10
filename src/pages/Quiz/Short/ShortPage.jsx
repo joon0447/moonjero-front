@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Container } from 'react-bootstrap';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ShortQuiz from '../../../components/Quiz/ShortQuiz';
+import { isMobile } from 'react-device-detect';
 
 const ShortPage = () => {
     const location = useLocation();
@@ -33,7 +34,15 @@ const ShortPage = () => {
                     <ShortQuiz quizData={quizData} />
                 </div>
             )}
-            <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+            {isMobile ? (
+                <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
+                <ins className="kakao_ad_area" style={{ display: "none" }}
+                data-ad-unit = "DAN-24yPwur0MNgxUL0k"
+                data-ad-width = "320"
+                data-ad-height = "100"/>
+                </div>
+            ) : (
+                <div ref={scriptElement} className='d-flex justify-content-center mb-4'>
                 <ins
                     className="kakao_ad_area"
                     style={{ display: "none" }}
@@ -42,6 +51,8 @@ const ShortPage = () => {
                     data-ad-height="90"
                 />
             </div>
+            )}
+
         </Container>
     );
 };
