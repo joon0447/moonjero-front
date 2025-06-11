@@ -31,11 +31,11 @@ const Footer = () => {
                         </a>
                     </div>
                     <div className="d-flex flex-column justify-content-center align-items-end" style={{ width: '33%' }}>
-                        <a href="https://www.threads.com/@dev_sangjun1" target="_blank" rel="noopener noreferrer">
+                        {/* <a href="https://www.threads.com/@dev_sangjun1" target="_blank" rel="noopener noreferrer">
                             <button className="border-0 bg-transparent">
                                 <BsThreadsFill className="text-white" size={24} />
                             </button>
-                        </a>
+                        </a> */}
                     </div>
                 </div>
             </footer>
