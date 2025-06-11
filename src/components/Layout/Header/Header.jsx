@@ -39,10 +39,48 @@ const Header = () => {
                     >
                         <img src={logo} alt="logo" className="logo" />
                     </span>
-                    {/* 로그인 상태 */}
-                    {isAuthenticated ? (
-                        isMobile ? (
-                            <div className="position-relative" ref={dropdownRef}>
+                    <div className='d-flex align-items-center gap-4'>
+                        <span className="pointer fontS-12 fontW-500 text-white" onClick={() => navigate('/notice')}>공지사항</span>
+                        {isAuthenticated ? (
+                            isMobile ? (
+                                <div className="position-relative" ref={dropdownRef}>
+                                    <div 
+                                        className="d-flex align-items-center"
+                                        role='button'
+                                        onClick={() => setShowDropdown(!showDropdown)}
+                                    >
+                                        {user.platform === 'kakao' && (
+                                            <img src={KaKaoIcon} alt="kakao" className="me-2" style={{ width: '20px', height: '20px' }} />
+                                        )}
+                                        {user.platform === 'google' && (
+                                            <img src={GoogleIcon} alt="google" className="me-2" style={{ width: '20px', height: '20px' }} />
+                                        )}
+                                        {user.platform === 'naver' && (
+                                            <img src={NaverIcon} alt="naver" className="me-2" style={{ width: '20px', height: '20px' }} />
+                                        )}
+                                    </div>
+                                    {showDropdown && (
+                                        <div className="dropdown-menu show position-absolute end-0 mt-2">
+                                            <button
+                                                className="dropdown-item fontS-12 fontW-600"
+                                                onClick={() =>{
+                                                    navigate('/mypage');
+                                                    setShowDropdown(false);
+                                                }}
+                                            >
+                                                내 정보
+                                            </button>
+                                            <button
+                                                className="dropdown-item fontS-12 fontW-600"
+                                                onClick={logout}
+                                            >
+                                                로그아웃
+                                            </button>
+                                        </div>
+                                )}
+                            </div>
+                            ) : (
+                                <div className="position-relative" ref={dropdownRef}>
                                 <div 
                                     className="d-flex align-items-center"
                                     role='button'
@@ -57,6 +95,9 @@ const Header = () => {
                                     {user.platform === 'naver' && (
                                         <img src={NaverIcon} alt="naver" className="me-2" style={{ width: '20px', height: '20px' }} />
                                     )}
+                                    <span className="fontS-12 fontW-500 me-2">
+                                        {user.email}
+                                    </span>
                                 </div>
                                 {showDropdown && (
                                     <div className="dropdown-menu show position-absolute end-0 mt-2">
@@ -76,57 +117,18 @@ const Header = () => {
                                             로그아웃
                                         </button>
                                     </div>
-                            )}
-                        </div>
-                        ) : (
-                            <div className="position-relative" ref={dropdownRef}>
-                            <div 
-                                className="d-flex align-items-center"
-                                role='button'
-                                onClick={() => setShowDropdown(!showDropdown)}
-                            >
-                                {user.platform === 'kakao' && (
-                                    <img src={KaKaoIcon} alt="kakao" className="me-2" style={{ width: '20px', height: '20px' }} />
                                 )}
-                                {user.platform === 'google' && (
-                                    <img src={GoogleIcon} alt="google" className="me-2" style={{ width: '20px', height: '20px' }} />
-                                )}
-                                {user.platform === 'naver' && (
-                                    <img src={NaverIcon} alt="naver" className="me-2" style={{ width: '20px', height: '20px' }} />
-                                )}
-                                <span className="fontS-12 fontW-500 me-2">
-                                    {user.email}
-                                </span>
                             </div>
-                            {showDropdown && (
-                                <div className="dropdown-menu show position-absolute end-0 mt-2">
-                                    <button
-                                        className="dropdown-item fontS-12 fontW-600"
-                                        onClick={() =>{
-                                            navigate('/mypage');
-                                            setShowDropdown(false);
-                                        }}
-                                    >
-                                        내 정보
-                                    </button>
-                                    <button
-                                        className="dropdown-item fontS-12 fontW-600"
-                                        onClick={logout}
-                                    >
-                                        로그아웃
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-                        )
-                    ) : (
-                        <button
-                            className="login-btn fontS-12 fontW-600"
-                            onClick={() => navigate('/login')}
-                        >
-                            로그인
-                        </button>
-                    )}
+                            )
+                        ) : (
+                            <button
+                                className="login-btn fontS-12 fontW-600"
+                                onClick={() => navigate('/login')}
+                            >
+                                로그인
+                            </button>
+                        )}
+                    </div>
                 </div>
             </header>
             {showLogin && <Login onClose={() => setShowLogin(false)} />}

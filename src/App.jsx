@@ -14,6 +14,7 @@ import NotFoundPage from './pages/NotFound/NotFoundPage';
 import MyPage from './pages/Mypage/MyPage';
 import UserQuiz from './pages/Quiz/User/UserQuiz';
 import LoginPage from './pages/Login/LoginPage';
+import NoticePage from './pages/Notice/Notice';
 
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
             <Route path="quiz/short" element={<ShortPage />} />
             <Route path="quiz/ox" element={<OXPage />} />
             <Route path="mypage" element={<MyPage />} />
+            <Route path="notice" element={<NoticePage />} />
           </Route>
           <Route path="/login/success" element={<div />} />
           <Route path="/login" element={<LoginPage />} />
